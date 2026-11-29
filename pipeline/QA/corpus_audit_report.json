@@ -1,0 +1,226 @@
+{
+  "corpus_dir": "../Corpus/Cleaned",
+  "testing_dir": "../Corpus/Testing-data",
+  "unicode_variants": {
+    "ه (U+0647 Arabic Heh)": {
+      "corpus_cleaned": 746964,
+      "testing_data": 613265
+    },
+    "ھ (U+06BE Do-chashmi Heh)": {
+      "corpus_cleaned": 201478,
+      "testing_data": 98018
+    },
+    "ہ (U+06C1 Urdu Heh Goal)": {
+      "corpus_cleaned": 26901,
+      "testing_data": 8895
+    },
+    "ي (U+064A Sindhi/Arabic Yeh)": {
+      "corpus_cleaned": 2353828,
+      "testing_data": 1546351
+    },
+    "ی (U+06CC Urdu/Farsi Yeh)": {
+      "corpus_cleaned": 18131,
+      "testing_data": 3909
+    },
+    "ڪ (U+06AA Sindhi Swash Kaf)": {
+      "corpus_cleaned": 543628,
+      "testing_data": 378035
+    },
+    "ک (U+06A9 Sindhi Keheh / kh)": {
+      "corpus_cleaned": 189400,
+      "testing_data": 136540
+    },
+    "ك (U+0643 Arabic Kaf)": {
+      "corpus_cleaned": 775,
+      "testing_data": 112
+    },
+    "ے (U+06D2 Urdu Bari Yeh)": {
+      "corpus_cleaned": 2812,
+      "testing_data": 1091
+    },
+    "ZWNJ (U+200C)": {
+      "corpus_cleaned": 0,
+      "testing_data": 28
+    },
+    "ZWJ (U+200D)": {
+      "corpus_cleaned": 0,
+      "testing_data": 12
+    },
+    "Replacement (U+FFFD)": {
+      "corpus_cleaned": 0,
+      "testing_data": 132
+    }
+  },
+  "split_word_pairs": [
+    {
+      "standard": "آهي",
+      "standard_count": 22625,
+      "variant": "آھي",
+      "variant_count": 7083
+    },
+    {
+      "standard": "هڪ",
+      "standard_count": 30046,
+      "variant": "ھڪ",
+      "variant_count": 8818
+    },
+    {
+      "standard": "هن",
+      "standard_count": 26816,
+      "variant": "ھن",
+      "variant_count": 11971
+    },
+    {
+      "standard": "هي",
+      "standard_count": 7402,
+      "variant": "ھي",
+      "variant_count": 4103
+    },
+    {
+      "standard": "هو",
+      "standard_count": 9715,
+      "variant": "ھو",
+      "variant_count": 1847
+    },
+    {
+      "standard": "شهر",
+      "standard_count": 7541,
+      "variant": "شھر",
+      "variant_count": 5785
+    },
+    {
+      "standard": "اهو",
+      "standard_count": 9728,
+      "variant": "اھو",
+      "variant_count": 2043
+    },
+    {
+      "standard": "شاهه",
+      "standard_count": 3630,
+      "variant": "شاھه",
+      "variant_count": 109
+    }
+  ],
+  "total_non_empty_lines": 146924,
+  "unique_lines": 146923,
+  "exact_duplicate_lines": 1,
+  "top_chars_before_do_chashmi_heh": [
+    {
+      "char": "<SPACE>",
+      "codepoint": "U+0020",
+      "count": 54492
+    },
+    {
+      "char": "آ",
+      "codepoint": "U+0622",
+      "count": 28264
+    },
+    {
+      "char": "ن",
+      "codepoint": "U+0646",
+      "count": 20113
+    },
+    {
+      "char": "ا",
+      "codepoint": "U+0627",
+      "count": 18825
+    },
+    {
+      "char": "گ",
+      "codepoint": "U+06AF",
+      "count": 11420
+    },
+    {
+      "char": "ش",
+      "codepoint": "U+0634",
+      "count": 9292
+    },
+    {
+      "char": "ي",
+      "codepoint": "U+064A",
+      "count": 7898
+    },
+    {
+      "char": "ر",
+      "codepoint": "U+0631",
+      "count": 6422
+    },
+    {
+      "char": "ج",
+      "codepoint": "U+062C",
+      "count": 6059
+    },
+    {
+      "char": "ل",
+      "codepoint": "U+0644",
+      "count": 4434
+    },
+    {
+      "char": "پ",
+      "codepoint": "U+067E",
+      "count": 4003
+    },
+    {
+      "char": "ڏ",
+      "codepoint": "U+068F",
+      "count": 3091
+    },
+    {
+      "char": "و",
+      "codepoint": "U+0648",
+      "count": 3015
+    },
+    {
+      "char": "<START>",
+      "codepoint": null,
+      "count": 2904
+    },
+    {
+      "char": "م",
+      "codepoint": "U+0645",
+      "count": 2604
+    }
+  ],
+  "per_file": {
+    "self_typed_corpus_00_cleaned.txt": {
+      "total_lines": 125,
+      "le_3_words": 97,
+      "le_5_words": 107,
+      "ge_150_words": 0,
+      "max_words": 22,
+      "lines_with_farsi_yeh": 0,
+      "lines_with_urdu_bari_yeh": 0,
+      "lines_with_markers_no_sindhi_unique": 0
+    },
+    "sindhi_legal_dataset_cleaned.txt": {
+      "total_lines": 2089,
+      "le_3_words": 21,
+      "le_5_words": 158,
+      "ge_150_words": 0,
+      "max_words": 67,
+      "lines_with_farsi_yeh": 14,
+      "lines_with_urdu_bari_yeh": 0,
+      "lines_with_markers_no_sindhi_unique": 0
+    },
+    "sindhi_wiki_articles_cleaned.txt": {
+      "total_lines": 144665,
+      "le_3_words": 46709,
+      "le_5_words": 65548,
+      "ge_150_words": 7030,
+      "max_words": 3561,
+      "lines_with_farsi_yeh": 5712,
+      "lines_with_urdu_bari_yeh": 635,
+      "lines_with_markers_no_sindhi_unique": 2236
+    },
+    "sindhi_wiki_articles_index_cleaned.txt": {
+      "total_lines": 45,
+      "le_3_words": 0,
+      "le_5_words": 0,
+      "ge_150_words": 0,
+      "max_words": 19,
+      "lines_with_farsi_yeh": 0,
+      "lines_with_urdu_bari_yeh": 0,
+      "lines_with_markers_no_sindhi_unique": 0
+    }
+  }
+}

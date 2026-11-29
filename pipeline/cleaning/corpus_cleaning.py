@@ -6,7 +6,8 @@ import unicodedata
 # Zero width characters
 ZERO_WIDTH = ['\u200B', '\u200C', '\u200D', '\uFEFF', '\u200E', '\u200F', '\u202A', '\u202B', '\u202C', '\u202D', '\u202E', '\u061C']
 
-PUNCTUATIONS = ['.', '،', '؟', '!', '%', '*', '&', '(', ')', ';', ':', '\'', '\"', '?', '-', '']
+PUNCTUATIONS = ['.', '،', '؟', '!', '%', '*', '&', '(', ')', ';', ':', '\'', '\"', '?', '-']
+PUNCTUATION_ORDS = {ord(p) for p in PUNCTUATIONS}
 
 # Arabic character ranges (Unicode)
 ARABIC_RANGES = [
@@ -26,11 +27,7 @@ def is_arabic_char(ch: int) -> bool:
     return False
 
 def is_punctuation(ch: int) -> bool:
-    for p in PUNCTUATIONS:
-        if ch == p:
-            return True
-    
-    return False
+    return ch in PUNCTUATION_ORDS
 
 # Remove Zero Width characters
 def remove_zero_width(s: str) -> str:
