@@ -6,7 +6,8 @@ import unicodedata
 # Zero width characters
 ZERO_WIDTH = ['\u200B', '\u200C', '\u200D', '\uFEFF', '\u200E', '\u200F', '\u202A', '\u202B', '\u202C', '\u202D', '\u202E', '\u061C']
 
-PUNCTUATIONS = ['.', '،', '؟', '!', '%', '*', '&', '(', ')', ';', ':', '\'', '\"', '?', '-', '']
+PUNCTUATIONS = ['.', '،', '؟', '!', '%', '*', '&', '(', ')', ';', ':', '\'', '\"', '?', '-']
+PUNCTUATION_ORDS = {ord(p) for p in PUNCTUATIONS}
 
 # Arabic character ranges (Unicode)
 ARABIC_RANGES = [
@@ -26,11 +27,7 @@ def is_arabic_char(ch: int) -> bool:
     return False
 
 def is_punctuation(ch: int) -> bool:
-    for p in PUNCTUATIONS:
-        if ch == p:
-            return True
-    
-    return False
+    return ch in PUNCTUATION_ORDS
 
 # Remove Zero Width characters
 def remove_zero_width(s: str) -> str:
@@ -39,8 +36,30 @@ def remove_zero_width(s: str) -> str:
 
     return s
 
+
+VALID_BEFORE_DO_CHASHMI = set("گجڙلمن")
+
+def sindhi_safe_normalize(text: str) -> str:
+    # 1. Map Urdu Heh Goal (ہ U+06C1) -> standard Sindhi Heh (ه U+0647)
+    text = text.replace("\u06C1", "\u0647")
+    
+    # 2. Map Do-chashmi Heh (ھ U+06BE) -> Heh (ه U+0647) unless preceded by valid aspiration consonant
+    out = []
+    for i, ch in enumerate(text):
+        if ch == "\u06BE":
+            prev = text[i - 1] if i > 0 else " "
+            if prev in VALID_BEFORE_DO_CHASHMI:
+                out.append(ch)
+            else:
+                out.append("\u0647")
+        else:
+            out.append(ch)
+    return "".join(out)
+
+
 def clean_text(text: str) -> str:
     text = html.unescape(text)
+    text = sindhi_safe_normalize(text)
 
     # Remove weird leftover symbols like " &;/&;"
     text = re.sub(r'[&;$]+', ' ', text)
