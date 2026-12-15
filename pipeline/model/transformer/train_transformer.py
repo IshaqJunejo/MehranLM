@@ -140,6 +140,7 @@ def main():
         default="model/transformer/training_metrics.json",
     )
     parser.add_argument("--val_ratio", type=float, default=0.05)
+    parser.add_argument("--train_min_words", type=int, default=0)
     parser.add_argument("--block_size", type=int, default=256)
     parser.add_argument("--hidden_size", type=int, default=256)
     parser.add_argument("--intermediate_size", type=int, default=688)
@@ -169,6 +170,10 @@ def main():
     val_size = max(1, int(len(lines) * args.val_ratio))
     val_lines = lines[:val_size]
     train_lines = lines[val_size:]
+    if args.train_min_words > 0:
+        before = len(train_lines)
+        train_lines = [l for l in train_lines if len(l.split()) >= args.train_min_words]
+        print(f"Filtered train lines (<{args.train_min_words} words): {before:,d} -> {len(train_lines):,d}")
     print(f"Lines -> train: {len(train_lines):,d} | val: {len(val_lines):,d}")
 
     # 3. Tokenize and pack into fixed-length blocks
