@@ -87,6 +87,12 @@ def clean_text(text: str) -> str:
     # Remove Diacritics
     text = re.sub(r'[\u064B-\u0652]', '', text)
 
+    # Clean empty parentheses and repeated punctuation left after markup removal
+    text = re.sub(r'\(\s*[،,.:;؛؟!\-]*\s*\)', ' ', text)
+    text = re.sub(r'([،,])(?:\s*[،,]+)+', r'\1', text)
+    text = re.sub(r'\.(?:\s+\.)+', '.', text)
+    text = re.sub(r'\s+', ' ', text)
+
     # Trim whitespace
     text = text.strip()
 

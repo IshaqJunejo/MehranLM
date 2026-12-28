@@ -51,6 +51,11 @@ class TestCorpusCleaning(unittest.TestCase):
         cleaned = clean_text(raw)
         self.assertEqual(cleaned, "هڪ آهي ته گھر")
 
+    def test_clean_text_removes_markup_punctuation_artifacts(self):
+        raw = "جن ۾ (شير)، [[ٻلي]]، وغيره شامل آهن. . ۽ ( ) سال (1976) ۾ سنڌي..."
+        cleaned = clean_text(raw)
+        self.assertEqual(cleaned, "جن ۾ (شير)، وغيره شامل آهن. ۽ سال (1976) ۾ سنڌي...")
+
 
 class TestTokenizerNormalizer(unittest.TestCase):
     def test_train_bpe_normalizer_route_matches_context_safe_rule(self):
