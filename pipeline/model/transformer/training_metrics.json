@@ -2,11 +2,12 @@
   "architecture": "LlamaForCausalLM",
   "parameters": 13063424,
   "config": {
-    "corpus_dir": "Corpus/Cleaned",
-    "tokenizer_dir": "pipeline/tokenization/files",
+    "corpus_dir": "../Corpus/Cleaned",
+    "tokenizer_dir": "tokenization/files",
     "output_dir": "checkpoints/mehranlm_transformer",
-    "metrics_path": "pipeline/model/transformer/training_metrics.json",
+    "metrics_path": "model/transformer/training_metrics.json",
     "val_ratio": 0.05,
+    "train_min_words": 4,
     "block_size": 256,
     "hidden_size": 256,
     "intermediate_size": 688,
@@ -15,69 +16,109 @@
     "dropout": 0.1,
     "batch_size": 32,
     "grad_accum_steps": 2,
-    "epochs": 5,
+    "epochs": 10,
     "lr": 0.0005,
     "weight_decay": 0.1,
     "seed": 42
   },
   "dataset": {
-    "train_lines": 139578,
+    "train_lines": 95112,
     "val_lines": 7346,
-    "train_tokens": 6046976,
+    "train_tokens": 5815040,
     "val_tokens": 319232,
     "val_chars": 1243410
   },
-  "best_val_loss": 4.6692,
+  "best_val_loss": 4.4866,
   "history": [
     {
       "epoch": 1,
-      "train_loss": 6.8026,
-      "train_perplexity": 900.1452,
-      "val_loss": 5.5535,
-      "val_perplexity": 258.1393,
-      "val_bpc": 2.049,
-      "lr": 0.000473,
-      "epoch_time_sec": 99.5
+      "train_loss": 7.1394,
+      "train_perplexity": 1260.61,
+      "val_loss": 5.6752,
+      "val_perplexity": 291.55,
+      "val_bpc": 2.0939,
+      "epoch_time_sec": 100.3
     },
     {
       "epoch": 2,
-      "train_loss": 5.2366,
-      "train_perplexity": 188.0291,
-      "val_loss": 5.0104,
-      "val_perplexity": 149.9637,
-      "val_bpc": 1.8486,
-      "lr": 0.000365,
-      "epoch_time_sec": 104.3
+      "train_loss": 5.3213,
+      "train_perplexity": 204.64,
+      "val_loss": 5.0623,
+      "val_perplexity": 157.96,
+      "val_bpc": 1.8677,
+      "epoch_time_sec": 101.9
     },
     {
       "epoch": 3,
-      "train_loss": 4.8413,
-      "train_perplexity": 126.6376,
-      "val_loss": 4.7963,
-      "val_perplexity": 121.0613,
-      "val_bpc": 1.7696,
-      "lr": 0.00022,
-      "epoch_time_sec": 104.0
+      "train_loss": 4.8666,
+      "train_perplexity": 129.88,
+      "val_loss": 4.8075,
+      "val_perplexity": 122.42,
+      "val_bpc": 1.7737,
+      "epoch_time_sec": 103.0
     },
     {
       "epoch": 4,
-      "train_loss": 4.6294,
-      "train_perplexity": 102.4505,
-      "val_loss": 4.7013,
-      "val_perplexity": 110.0925,
-      "val_bpc": 1.7345,
-      "lr": 9.7e-05,
-      "epoch_time_sec": 103.7
+      "train_loss": 4.6042,
+      "train_perplexity": 99.9,
+      "val_loss": 4.6622,
+      "val_perplexity": 105.87,
+      "val_bpc": 1.7201,
+      "epoch_time_sec": 103.0
     },
     {
       "epoch": 5,
-      "train_loss": 4.513,
-      "train_perplexity": 91.1905,
-      "val_loss": 4.6692,
-      "val_perplexity": 106.6096,
-      "val_bpc": 1.7227,
-      "lr": 5e-05,
-      "epoch_time_sec": 103.9
+      "train_loss": 4.4147,
+      "train_perplexity": 82.65,
+      "val_loss": 4.5763,
+      "val_perplexity": 97.15,
+      "val_bpc": 1.6884,
+      "epoch_time_sec": 103.0
+    },
+    {
+      "epoch": 6,
+      "train_loss": 4.2651,
+      "train_perplexity": 71.17,
+      "val_loss": 4.5256,
+      "val_perplexity": 92.35,
+      "val_bpc": 1.6697,
+      "epoch_time_sec": 103.0
+    },
+    {
+      "epoch": 7,
+      "train_loss": 4.1436,
+      "train_perplexity": 63.03,
+      "val_loss": 4.4949,
+      "val_perplexity": 89.56,
+      "val_bpc": 1.6584,
+      "epoch_time_sec": 103.0
+    },
+    {
+      "epoch": 8,
+      "train_loss": 4.0472,
+      "train_perplexity": 57.24,
+      "val_loss": 4.4866,
+      "val_perplexity": 88.82,
+      "val_bpc": 1.6553,
+      "epoch_time_sec": 103.0
+    },
+    {
+      "epoch": 9,
+      "train_loss": 3.9751,
+      "train_perplexity": 53.25,
+      "val_loss": 4.4879,
+      "val_perplexity": 88.93,
+      "val_bpc": 1.6558,
+      "epoch_time_sec": 103.0
+    },
+    {
+      "epoch": 10,
+      "train_loss": 3.9278,
+      "train_perplexity": 50.8,
+      "val_loss": 4.488,
+      "val_perplexity": 88.94,
+      "val_bpc": 1.6558,
+      "epoch_time_sec": 103.0
     }
   ],
   "held_out_testing_data": {
@@ -85,25 +126,25 @@
       "lines": 1904,
       "tokens": 38912,
       "chars": 147467,
-      "loss": 5.6064,
-      "perplexity": 272.1594,
-      "bpc": 2.1259
+      "loss": 5.4863,
+      "perplexity": 241.3631,
+      "bpc": 2.0804
     },
     "sindhi_misspelling_corrected_sentences.txt": {
       "lines": 100000,
       "tokens": 2138368,
       "chars": 7867990,
-      "loss": 6.1145,
-      "perplexity": 452.3879,
-      "bpc": 2.3881
+      "loss": 6.0743,
+      "perplexity": 434.5639,
+      "bpc": 2.3724
     },
     "sindhi_misspelled_sentences.txt": {
       "lines": 100000,
       "tokens": 2800896,
       "chars": 7664030,
-      "loss": 7.6863,
-      "perplexity": 2178.251,
-      "bpc": 4.0367
+      "loss": 7.8711,
+      "perplexity": 2620.5214,
+      "bpc": 4.1338
     }
   }
 }

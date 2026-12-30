@@ -57,9 +57,19 @@ def train_bpe(corpus: str, num_merges: int, save_dir: str = "tokenization/files"
 
     DIACRITICS_REGEX = r"[\u064B\u064C\u064D\u064E\u065E\u064F\u0650\u0651\u0652]"
 
-    # Normalizer Route
+    # Normalizer Route (Sindhi-safe normalization preserving گھ, جھ, ڙھ, لھ, مھ, نھ)
     tokenizer.normalizer = NormalizerSequence([
         NFC(),
+        Replace("\u06C1", "\u0647"),  # Urdu ہ -> ه
+        Replace(Regex(r"^\u06BE"), "\u0647"),
+        Replace(Regex(r" \u06BE"), " \u0647"),
+        Replace(Regex(r"آ\u06BE"), "آ\u0647"),
+        Replace(Regex(r"ا\u06BE"), "ا\u0647"),
+        Replace(Regex(r"و\u06BE"), "و\u0647"),
+        Replace(Regex(r"ر\u06BE"), "ر\u0647"),
+        Replace(Regex(r"ش\u06BE"), "ش\u0647"),
+        Replace(Regex(r"پ\u06BE"), "پ\u0647"),
+        Replace(Regex(r"ڏ\u06BE"), "ڏ\u0647"),
         Replace("\n", NL_TOKEN),
         Replace("—", "-"),
         Replace(Regex(DIACRITICS_REGEX), ""),
